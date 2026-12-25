@@ -1,0 +1,111 @@
+FALL PROJECT 0.6.6 — PROTOTYPE EXPÉRIMENTAL (Mac Intel)
+Ne constitue pas un dispositif de téléassistance ou de secours.
+
+MISE À JOUR
+1. Fermez la version précédente de Fall Project (anciennement Anatomy of a Fall Project ou VIGIE). Décompressez l’archive de la version 0.6.6.
+2. Ouvrez Terminal, tapez bash suivi d'un espace, glissez Lancer_Fall_Project.command
+   du nouveau dossier dans Terminal et appuyez sur Entrée.
+   Le même environnement Python 3.12 et le même bot Telegram sont réutilisés.
+3. Dans Réglages, choisissez Webcam ou Eufy. Pour Eufy, entrez l'adresse RTSP
+   locale (vérifiez d'abord le flux dans VLC et activez le mode continu).
+   Cochez les alertes et, avec consentement, les photos. Testez Telegram.
+   Enregistrez. Les options sont mémorisées localement.
+   Pour autoriser les captures sur Telegram, cochez « Autoriser les captures
+   d’écran et l’enregistrement des photos » et confirmez. Cela autorise
+   également les transferts et sauvegardes par les destinataires. Seules les
+   futures images sont concernées : les anciennes restent protégées.
+   Cliquez « Tester une photo » pour recevoir une image synthétique sans
+   capturer la caméra ni simuler de chute. Vérifiez la capture sur votre iPhone.
+   Cette autorisation est désactivée par défaut; elle est mémorisée si activée.
+4. Cliquez Démarrer l’analyse. La première fois pour une caméra,
+   cliquez Calibrer la caméra et restez debout, corps entier visible,
+   dans la zone filmée. La référence est sauvegardée pour la caméra/résolution.
+   Ensuite, il suffit de cliquer Démarrer : pas de recalibrage à chaque fois.
+   Recalibrez impérativement si la caméra, le zoom, le cadrage, la résolution
+   ou la zone de surveillance changent. La perspective peut fausser le niveau
+   du sol. Le logiciel ne sait pas si la caméra a été déplacée.
+5. Pour tester, allongez-vous volontairement sur un tapis de façon sûre.
+   Ne provoquez pas de chute, ne demandez pas ces tests à une personne fragile.
+
+NOUVEAUTÉS V0.6.6
+- Interface monochrome blanche, noire et grise. Alertes critiques en blanc sur noir.
+- Interface et titres uniquement : le flux vidéo et la détection ne changent pas.
+
+NOUVEAUTÉS V0.6.5
+- Titres en FALL TELETEXT, en capitales. Corps de texte, boutons, états et
+  réglages en Helvetica comme dans la version précédente claire.
+
+NOUVEAUTÉS V0.6.4
+- Typographie pixel originale Fall Teletext, incluse dans le dossier fonts.
+- Le logiciel tente de la charger pour ce processus, sans installation globale.
+  Si Menlo apparaît à la place, ouvrez fonts/FallTeletext.ttf dans Livre des
+  polices, cliquez Installer la police puis redémarrez le logiciel.
+- Aucun changement au moteur de détection.
+
+NOUVEAUTÉS V0.6.3
+- Nouveau nom Fall Project et clin d’œil typographique « Anatomy of a » dans l’en-tête.
+- Aucun changement au moteur de détection ou aux réglages mémorisés.
+
+NOUVEAUTÉS V0.6.2
+- Retour à l’interface claire pastel de VIGIE.
+
+NOUVEAUTÉS V0.6.1
+- État ACTIVÉ / DÉSACTIVÉ explicite dans les réglages.
+- Les alertes et photos requièrent une association Telegram valide.
+
+NOUVEAUTÉS V0.6
+- Nouvelle identité et interface sombre. Moteur de détection inchangé.
+- Les réglages, calibrages et l’environnement VIGIE sont conservés sur le même Mac.
+- Aucun accès distant intégré. Pour l’accès depuis Paris, utiliser un VPN privé
+  entre les deux Mac et le partage d’écran macOS avec accès limité à votre compte.
+  Ne pas exposer RTSP ni le partage d’écran sur Internet.
+
+FONCTIONS DE SURVEILLANCE
+- Lorsque le flux ne fournit plus d'image analysée pendant environ 8 secondes,
+  le logiciel affiche une interruption et tente d'envoyer un message Telegram.
+  En cas d'échec, il réessaie environ toutes les 2 minutes tant que la panne dure.
+  Il tente de rouvrir le flux après 5 secondes après un échec d'ouverture/lecture.
+  Une lecture native bloquée peut nécessiter un redémarrage manuel.
+- Après rétablissement du flux et du calibrage, un message de reprise est tenté.
+- Bilan quotidien : après 9 h, si flux actif et calibrage chargé, message
+  Telegram (une fois par jour après acceptation de tous les envois).
+  Si le bilan est absent, vérifiez l'installation. Il ne prouve pas que la
+  personne va bien.
+- Calibrage manquant : avertissement après environ 30 secondes si alertes actives.
+- Pendant la surveillance, Fall Project tente d'empêcher la veille d'inactivité.
+  Gardez le Mac branché, capot ouvert, Internet connecté. Ne fermez pas la session.
+- Démarrage automatique FACULTATIF : déplacez d'abord le dossier Fall-Project-0.6.6 dans
+  un emplacement stable (Applications, par exemple), puis ouvrez Réglages et
+  cochez le démarrage à l'ouverture de session Mac. Autorisez-le si macOS le
+  demande dans Réglages Système > Général > Ouverture et extensions.
+  Si le démarrage automatique était déjà activé dans une version précédente, décochez-le
+  puis recochez-le dans Fall Project 0.6.6 afin de mettre à jour le chemin du lanceur.
+  Testez en vous déconnectant et reconnectant à votre session. Le script ne
+  démarre pas avant la connexion à la session, ni après une coupure de courant
+  tant que le Mac ne redémarre pas et qu'une session n'est pas ouverte.
+  Désactivez dans Réglages pour retirer le lancement aux prochaines connexions.
+  Ne déplacez pas le dossier pendant que cette option est active.
+  L'autorisation de caméra du processus lancé automatiquement peut différer.
+
+CONFIDENTIALITÉ
+Le jeton Telegram est conservé dans le fichier local de configuration 0600,
+pas dans le trousseau. L'adresse RTSP est également enregistrée localement
+dans les préférences 0600. N'ouvrez pas de ports Internet.
+Les photos sont optionnelles et envoyées uniquement sur chute potentielle,
+en mémoire, sans sauvegarde locale. Les bots Telegram ne sont pas chiffrés
+de bout en bout ; les images peuvent rester sur Telegram. Activez seulement
+avec l'accord des personnes filmées et évitez les espaces intimes.
+L'autorisation photo est mémorisée et peut être retirée à tout moment.
+Reconfigurer Telegram désactive les alertes, les photos et leur sauvegarde jusqu'à réactivation.
+
+LIMITES
+Détection expérimentale de posture 2D, une caméra et une personne à la fois.
+Une chute peut ne pas être détectée, notamment hors champ, dans l'obscurité,
+si le cadrage a changé, ou si le corps est masqué. Faux positifs possibles.
+Le statut actif ne confirme pas la sécurité de la personne. Pas de diagnostic,
+pas d'appel de secours ; délai de 30 secondes entre alertes de chute.
+L'acceptation Telegram ne confirme pas la réception ou la lecture.
+En cas de panne Internet, Mac éteint, application fermée, veille, blocage
+complet du programme ou panne électrique, aucun message n'est garanti.
+Les alertes de chute non envoyées ne sont pas réessayées automatiquement.
+Ne jamais utiliser seul : assistance humaine et solution de secours nécessaires.
