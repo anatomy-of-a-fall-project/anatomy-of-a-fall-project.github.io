@@ -1,15 +1,16 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Fall Project : prototype libre de détection de chutes par analyse locale d’un flux vidéo, pour macOS.">
+<meta name="description" content="Fall Project: an open-source experimental fall detection tool using local video analysis for macOS.">
 <meta name="color-scheme" content="dark">
 <title>FALL PROJECT</title>
 <style>
 @font-face{font-family:"Fall Teletext";src:url("fonts/FallTeletext.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
 :root{color-scheme:dark;--bg:#050505;--ink:#e7e7e7;--muted:#b4b4b4;--line:#333;--title:"Fall Teletext","Menlo","Consolas",monospace}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:11px/1.7 Arial,Helvetica,sans-serif}
 a{color:inherit;text-underline-offset:3px}
@@ -18,13 +19,11 @@ a:focus-visible,summary:focus-visible{outline:1px solid white;outline-offset:4px
 main{width:min(560px,calc(100% - 44px));margin:0 auto;padding:clamp(42px,10vh,100px) 0 38px}
 header{text-align:center}
 .logo-gif{width:min(360px,100%);margin:0 auto 24px}
-.logo-gif iframe{display:block;width:100%;aspect-ratio:480/353;height:auto;border:0;background:var(--bg)}
+.logo-gif img{display:block;width:100%;height:auto;border:0;background:var(--bg)}
 h1,summary,h3,.brand{font-family:var(--title);font-size:11px;font-weight:400;line-height:1.6}
 h1{margin:0 0 16px;letter-spacing:.03em}
 .lead{max-width:330px;margin:0 auto 28px;color:var(--muted)}
 .accordions{width:100%;margin:0 auto}
-details{border-top:1px solid var(--line)}
-details:last-child{border-bottom:1px solid var(--line)}
 summary{position:relative;list-style:none;text-align:center;cursor:pointer;padding:14px 24px;letter-spacing:.04em}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";position:absolute;right:8px;top:14px;color:var(--muted);font-family:Arial,Helvetica,sans-serif}
@@ -39,9 +38,9 @@ p{margin:0 0 12px}
 .download strong{font-weight:700}
 .download em{font-style:normal;white-space:nowrap}
 .steps{list-style:none;margin:0;padding:0;counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:12px 0}
 .steps li:first-child{padding-top:0}
-.steps li:last-child{border:0;padding-bottom:0}
+.steps li:last-child{padding-bottom:0}
 .steps li::before{content:counter(s,decimal-leading-zero);color:var(--muted)}
 .steps li p:last-child,.panel>p:last-child{margin-bottom:0}
 code{font-family:Menlo,Consolas,monospace;font-size:11px;overflow-wrap:anywhere}
@@ -49,30 +48,65 @@ code{font-family:Menlo,Consolas,monospace;font-size:11px;overflow-wrap:anywhere}
 footer{text-align:center;color:var(--muted);margin:24px 0 0;font-size:11px}
 footer p{margin:0 0 6px}
 @media(max-width:520px){main{padding-top:42px}.logo-gif{width:min(275px,100%);margin-bottom:20px}.panel{padding-inline:4px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.logo-gif iframe{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.logo-gif img{display:none}}
 </style>
 </head>
 <body>
 <main id="top">
 <header>
     <div class="logo-gif">
-      <iframe src="https://giphy.com/embed/VjwQ7LAZKjti8" title="Charlie Chaplin — By the Sea, GIF animé" width="480" height="353" allowfullscreen referrerpolicy="no-referrer"></iframe>
+      <img src="chaplin_fall.gif" alt="Charlie Chaplin" width="500" height="368" decoding="async">
     </div>
     <h1>FALL PROJECT</h1>
-    <p class="lead">Un logiciel libre et expérimental de détection de chutes, à partir d’un flux vidéo. Analyse locale et notifications Telegram.</p>
+    <p class="lead" data-lang="en">Free, open-source experimental software for detecting falls from a video feed. Local analysis and Telegram notifications.</p>
+    <p class="lead" data-lang="fr" lang="fr" hidden>Un logiciel libre et expérimental de détection de chutes, à partir d’un flux vidéo. Analyse locale et notifications Telegram.</p>
 </header>
-<div class="accordions">
-<details id="download" name="fall-project">
+<div class="accordions" data-lang="en">
+<details id="download" name="fall-project-en">
+  <summary>DOWNLOAD</summary>
+  <div class="panel">
+    <a class="download" href="downloads/Fall-Project-v0.6.6-Mac.zip" download>
+      <div><strong>Fall Project — v0.6.6</strong><br><span class="small">ZIP archive · software and source code</span></div><em>↓ ZIP</em>
+    </a>
+    <p class="small">An early experimental version for Intel Macs. The previous version was tested on a 2018 MacBook Pro; this update and other configurations have yet to be verified.</p>
+    <p><a class="repo-link" href="downloads/Fall-Project-v0.6.6-Mac.zip">Source code</a> · <a href="LICENSE">MIT License</a> · <a href="source/LISEZ-MOI.txt">Full documentation (French)</a></p>
+  </div>
+</details>
+<details id="install" name="fall-project-en">
+  <summary>INSTALLATION</summary>
+  <div class="panel">
+    <p>You need a Mac, a webcam or an RTSP-compatible IP camera (such as the Eufy Indoor Cam E220), and an internet connection if you want to receive Telegram notifications. The current application interface is in French.</p>
+    <ol class="steps">
+      <li><div><h3>Install Python 3.12</h3><p>Download the <a href="https://www.python.org/downloads/release/python-31210/">macOS 64-bit universal2 installer</a> from python.org, then open the .pkg file.</p></div></li>
+      <li><div><h3>Launch Fall Project</h3><p>Unzip the archive. Open Terminal, type <code>bash</code> followed by a space, drag the <code>Lancer_Fall_Project.command</code> file into the Terminal window and press Enter. Dependencies are installed automatically on the first launch.</p></div></li>
+      <li><div><h3>Connect the camera</h3><p>For a webcam, grant camera access in macOS. For a compatible Eufy camera, connect it to the same network as the Mac and enable continuous RTSP/NAS streaming in the Eufy app. Test the stream address in <a href="https://www.videolan.org/vlc/">VLC</a>, then paste it into Settings (Réglages) → Eufy. Reserve the camera's IP address on your router. <a href="https://service.eufy.com/article-description/Device-NAS-RTSP-Configuration-Guide">Eufy RTSP guide</a>.</p></div></li>
+      <li><div><h3>Set up Telegram</h3><p>In Telegram, create a bot using <a href="https://t.me/BotFather">@BotFather</a> and the <code>/newbot</code> command. In Fall Project, open Réglages → Configurer Telegram, paste the bot token, send the pairing code to your bot, then select “Rechercher et associer les destinataires” to find and pair recipients. Enable alerts and send a test notification. Photos are optional.</p><p class="small">Never share the bot token or an RTSP address containing login credentials. Telegram messages and photos are not end-to-end encrypted.</p></div></li>
+      <li><div><h3>Calibrate and test</h3><p>Choose a fixed camera angle, start the analysis, then click Calibrer la caméra. Stand upright with your entire body visible. Test sitting down and deliberately lying on a mat without attempting an actual fall. Recalibrate whenever you change the camera angle or position.</p></div></li>
+      <li><div><h3>Keep it running</h3><p>Keep the Mac plugged in, with the lid open and adequate ventilation. Disable sleep when connected to power. The daily status report and stream-loss alert are available in the app; they do not guarantee detection. Test at night, during connection interruptions and after reconnection before regular use.</p><p class="small">Optional: to manage the Mac remotely, use <a href="https://tailscale.com/download">Tailscale</a> with macOS Screen Sharing, without opening ports to the internet.</p></div></li>
+    </ol>
+  </div>
+</details>
+<details id="about" name="fall-project-en">
+  <summary>ABOUT</summary>
+  <div class="panel">
+    <p>Fall Project analyses body posture from a video feed using OpenCV and MediaPipe. When a posture consistent with a fall is detected, the software attempts to send a notification. Video is processed locally on the computer, with no continuous video recording by the software.</p>
+    <p>The source code is freely available under the MIT License. Contributions and feedback are welcome.</p>
+    <p class="note"><strong>Experimental prototype.</strong> A fall may go undetected (outside the camera's field of view, an obscured body, poor lighting or a technical failure). The software does not contact emergency services and is not a substitute for proven personal emergency response systems or human assistance. Use it only with the consent of the people being filmed, and avoid private spaces. Alert photos, if enabled, are sent via Telegram's servers.</p>
+  </div>
+</details>
+</div>
+<div class="accordions" data-lang="fr" lang="fr" hidden>
+<details id="fr-download" name="fall-project-fr">
   <summary>TÉLÉCHARGER</summary>
   <div class="panel">
   <a class="download" href="downloads/Fall-Project-v0.6.6-Mac.zip" download>
     <div><strong>Fall Project — v0.6.6</strong><br><span class="small">Archive ZIP · logiciel et code source</span></div><em>↓ ZIP</em>
   </a>
   <p class="small">Première version expérimentale pour Mac Intel. La version précédente a été testée sur un MacBook Pro 2018 ; cette mise à jour et les autres configurations restent à vérifier.</p>
-  <p><a id="repo-link" href="downloads/Fall-Project-v0.6.6-Mac.zip">Code source</a> · <a href="LICENSE">Licence MIT</a> · <a href="source/LISEZ-MOI.txt">Documentation complète</a></p>
+  <p><a class="repo-link" href="downloads/Fall-Project-v0.6.6-Mac.zip">Code source</a> · <a href="LICENSE">Licence MIT</a> · <a href="source/LISEZ-MOI.txt">Documentation complète</a></p>
   </div>
 </details>
-<details id="install" name="fall-project">
+<details id="fr-install" name="fall-project-fr">
   <summary>INSTALLATION</summary>
   <div class="panel">
   <p>Il vous faut un Mac, une webcam ou une caméra IP compatible RTSP (par exemple Eufy Indoor Cam E220), ainsi qu’un accès Internet si vous souhaitez recevoir les notifications Telegram.</p>
@@ -86,7 +120,7 @@ footer p{margin:0 0 6px}
   </ol>
   </div>
 </details>
-<details id="about" name="fall-project">
+<details id="fr-about" name="fall-project-fr">
   <summary>À PROPOS</summary>
   <div class="panel">
   <p>Fall Project analyse les postures à partir d’un flux vidéo, avec OpenCV et MediaPipe. Lorsqu’une posture compatible avec une chute est détectée, le programme tente d’envoyer une notification. Le traitement vidéo s’effectue sur l’ordinateur, sans enregistrement vidéo permanent par le logiciel.</p>
@@ -95,15 +129,19 @@ footer p{margin:0 0 6px}
   </div>
 </details>
 </div>
-<footer><p>v0.6.6 / macOS Intel / open source</p><p class="brand">FALL PROJECT · 2026</p></footer>
+<footer><p>v0.6.6 / macOS Intel / open source</p><p class="brand">FALL PROJECT · 2026</p><p><a data-lang="en" href="?lang=fr" lang="fr" hreflang="fr">Français</a><a data-lang="fr" href="?" lang="en" hreflang="en" hidden>English</a></p></footer>
 </main>
 <script>
-const panels=document.querySelectorAll("details[name='fall-project']");
+const lang=new URLSearchParams(location.search).get('lang')==='fr'?'fr':'en';
+document.documentElement.lang=lang;
+document.querySelectorAll('[data-lang]').forEach(el=>{el.hidden=el.dataset.lang!==lang;});
+const panels=document.querySelectorAll('details[name="fall-project-'+lang+'"]');
 panels.forEach(panel=>panel.addEventListener('toggle',()=>{
  if(panel.open) panels.forEach(other=>{if(other!==panel) other.open=false;});
 }));
 function revealHash(){
- const target=document.getElementById(location.hash.slice(1));
+ const hash=location.hash.slice(1);
+ const target=document.getElementById((lang==='fr'&&!hash.startsWith('fr-')?'fr-':'')+hash);
  if(target && target.tagName==='DETAILS') target.open=true;
 }
 window.addEventListener('hashchange',revealHash);
@@ -112,7 +150,7 @@ revealHash();
 const h=location.hostname.split('.');
 if(h.length===3 && h[1]==='github' && h[2]==='io'){
  const repo=location.pathname.split('/').filter(Boolean)[0] || h[0]+'.github.io';
- document.getElementById('repo-link').href='https://github.com/'+encodeURIComponent(h[0])+'/'+encodeURIComponent(repo);
+ document.querySelectorAll('.repo-link').forEach(link=>{link.href='https://github.com/'+encodeURIComponent(h[0])+'/'+encodeURIComponent(repo);});
 }
 </script>
 </body>
