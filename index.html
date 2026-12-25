@@ -8,77 +8,73 @@
 <title>FALL PROJECT</title>
 <style>
 @font-face{font-family:"Fall Teletext";src:url("fonts/FallTeletext.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
-:root{color-scheme:dark;--bg:#050505;--ink:#e7e7e0;--muted:#aaa9a2;--mint:#bfe4d3;--line:#30332f;--mono:"Fall Teletext","SFMono-Regular","Menlo","Consolas","Liberation Mono",monospace}
+:root{color-scheme:dark;--bg:#050505;--ink:#e7e7e7;--muted:#b4b4b4;--line:#333;--title:"Fall Teletext","Menlo","Consolas",monospace}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:18px;line-height:1.55}
-a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
-a:hover,a:focus-visible{color:var(--mint)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--mint);outline-offset:5px}
-header{min-height: max(760px,100svh);display:grid;place-items:center;padding:72px 24px 80px}
-.hero{max-width:640px;width:100%;text-align:center}
-.logo-gif{width:min(360px,100%);margin:0 auto 30px}
-.logo-gif iframe{display:block;width:100%;aspect-ratio:480/353;height:auto;border:0;background:#050505}
-.logo-gif a{display:block;width:max-content;margin:5px auto 0;font-size:13px;line-height:1.2;color:var(--muted);text-decoration:none}
-.logo-gif a:hover{text-decoration:underline;color:var(--mint)}
-@media(prefers-reduced-motion:reduce){.logo-gif iframe{display:none}.logo-gif a{color:var(--mint);margin:0 auto}}
-.kicker{margin:0 0 2px;text-transform:none;font-size:clamp(18px,2vw,24px);color:var(--mint);letter-spacing:0}
-h1{font-size:clamp(32px,8.3vw,78px);line-height:1.04;letter-spacing:0;margin:0 0 24px;font-weight:400}
-.lead{max-width:490px;margin:0 auto 40px;color:var(--muted);font-size:18px;line-height:1.6}
-nav{display:flex;flex-direction:column;align-items:center;gap:12px;margin:0}
-nav a{text-decoration:none;letter-spacing:.045em;font-size:24px}
-nav a.primary{color:var(--mint)}
-nav a:hover{text-decoration:underline}
-.version{font-size:15px;color:var(--muted);margin-top:26px}
-main{width:min(780px,calc(100% - 44px));margin:0 auto}
-section{padding:64px 0 70px;border-top:1px solid var(--line);scroll-margin-top:12px}
-h2{font-size:26px;font-weight:400;letter-spacing:.045em;margin:0 0 26px;text-transform:uppercase;color:var(--mint)}
-h3{font-size:22px;line-height:1.4;margin:0 0 8px;font-weight:400;color:var(--ink)}
-p{margin:0 0 18px}
-.small{font-size:16px;color:var(--muted)}
-.download{display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;margin:0 0 16px;text-decoration:none}
-.download strong{font-size:21px;font-weight:400}.download em{font-style:normal;color:var(--mint);white-space:nowrap}
+body{margin:0;background:var(--bg);color:var(--ink);font:11px/1.7 Arial,Helvetica,sans-serif}
+a{color:inherit;text-underline-offset:3px}
+a:hover,a:focus-visible{color:white}
+a:focus-visible,summary:focus-visible{outline:1px solid white;outline-offset:4px}
+main{width:min(560px,calc(100% - 44px));margin:0 auto;padding:clamp(42px,10vh,100px) 0 38px}
+header{text-align:center}
+.logo-gif{width:min(360px,100%);margin:0 auto 24px}
+.logo-gif iframe{display:block;width:100%;aspect-ratio:480/353;height:auto;border:0;background:var(--bg)}
+h1,summary,h3,.brand{font-family:var(--title);font-size:11px;font-weight:400;line-height:1.6}
+h1{margin:0 0 16px;letter-spacing:.03em}
+.lead{max-width:330px;margin:0 auto 28px;color:var(--muted)}
+.accordions{width:100%;margin:0 auto}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{position:relative;list-style:none;text-align:center;cursor:pointer;padding:14px 24px;letter-spacing:.04em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:8px;top:14px;color:var(--muted);font-family:Arial,Helvetica,sans-serif}
+details[open]>summary::after{content:"−"}
+summary:hover,details[open]>summary{color:#fff}
+.panel{padding:8px 10px 22px}
+h3{margin:0 0 8px;text-transform:uppercase}
+p{margin:0 0 12px}
+.small{color:var(--muted)}
+.download{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid var(--line);padding:12px;margin:0 0 12px;text-decoration:none}
+.download:hover{border-color:#aaa}
+.download strong{font-weight:700}
+.download em{font-style:normal;white-space:nowrap}
 .steps{list-style:none;margin:0;padding:0;counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;padding:24px 0;border-bottom:1px solid var(--line)}
-.steps li:first-child{padding-top:0}.steps li::before{content:counter(s,decimal-leading-zero);color:var(--mint);font-size:18px;margin-top:2px}
-.steps li p:last-child{margin-bottom:0}
-code{font-family:inherit;font-size:17px;color:var(--mint);overflow-wrap:anywhere}
-pre{background:#121411;border:1px solid var(--line);padding:15px;white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0}
-.note{border-left:2px solid var(--mint);padding:0 0 0 16px;color:var(--muted);font-size:18px;margin:28px 0 0}
-footer{width:min(780px,calc(100% - 44px));margin:0 auto;padding:28px 0 52px;border-top:1px solid var(--line);color:var(--muted);font-size:16px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media(max-width:520px){header{min-height:88svh;padding:46px 22px}h1{letter-spacing:0}.logo-gif{width:min(275px,100%);margin-bottom:24px}section{padding:42px 0}nav a{font-size:22px}.download{gap:10px}.steps li{grid-template-columns:30px minmax(0,1fr);gap:9px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.steps li{counter-increment:s;display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.steps li:first-child{padding-top:0}
+.steps li:last-child{border:0;padding-bottom:0}
+.steps li::before{content:counter(s,decimal-leading-zero);color:var(--muted)}
+.steps li p:last-child,.panel>p:last-child{margin-bottom:0}
+code{font-family:Menlo,Consolas,monospace;font-size:11px;overflow-wrap:anywhere}
+.note{border-left:1px solid var(--muted);padding-left:12px;color:var(--muted);margin:18px 0 0}
+footer{text-align:center;color:var(--muted);margin:24px 0 0;font-size:11px}
+footer p{margin:0 0 6px}
+@media(max-width:520px){main{padding-top:42px}.logo-gif{width:min(275px,100%);margin-bottom:20px}.panel{padding-inline:4px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.logo-gif iframe{display:none}}
 </style>
 </head>
 <body>
-<header id="top">
-  <div class="hero">
+<main id="top">
+<header>
     <div class="logo-gif">
       <iframe src="https://giphy.com/embed/VjwQ7LAZKjti8" title="Charlie Chaplin — By the Sea, GIF animé" width="480" height="353" allowfullscreen referrerpolicy="no-referrer"></iframe>
-      <a href="https://giphy.com/gifs/maudit-maudit-charlie-chaplin-by-the-sea-VjwQ7LAZKjti8" target="_blank" rel="noopener noreferrer">via GIPHY</a>
     </div>
-    <p class="kicker">Anatomy of a</p>
     <h1>FALL PROJECT</h1>
     <p class="lead">Un logiciel libre et expérimental de détection de chutes, à partir d’un flux vidéo. Analyse locale et notifications Telegram.</p>
-    <nav aria-label="Navigation">
-      <a class="primary" href="#download">TÉLÉCHARGER ↘</a>
-      <a href="#install">INSTALLATION ↘</a>
-      <a href="#about">À PROPOS ↘</a>
-    </nav>
-    <p class="version">v0.6.6 / macOS Intel / open source</p>
-  </div>
 </header>
-<main>
-<section id="download">
-  <h2>Télécharger</h2>
+<div class="accordions">
+<details id="download" name="fall-project">
+  <summary>TÉLÉCHARGER</summary>
+  <div class="panel">
   <a class="download" href="downloads/Fall-Project-v0.6.6-Mac.zip" download>
     <div><strong>Fall Project — v0.6.6</strong><br><span class="small">Archive ZIP · logiciel et code source</span></div><em>↓ ZIP</em>
   </a>
   <p class="small">Première version expérimentale pour Mac Intel. La version précédente a été testée sur un MacBook Pro 2018 ; cette mise à jour et les autres configurations restent à vérifier.</p>
   <p><a id="repo-link" href="downloads/Fall-Project-v0.6.6-Mac.zip">Code source</a> · <a href="LICENSE">Licence MIT</a> · <a href="source/LISEZ-MOI.txt">Documentation complète</a></p>
-</section>
-<section id="install">
-  <h2>Installation</h2>
+  </div>
+</details>
+<details id="install" name="fall-project">
+  <summary>INSTALLATION</summary>
+  <div class="panel">
   <p>Il vous faut un Mac, une webcam ou une caméra IP compatible RTSP (par exemple Eufy Indoor Cam E220), ainsi qu’un accès Internet si vous souhaitez recevoir les notifications Telegram.</p>
   <ol class="steps">
     <li><div><h3>Installer Python 3.12</h3><p>Téléchargez le <a href="https://www.python.org/downloads/release/python-31210/">programme d’installation macOS 64-bit universal2</a> sur python.org, puis ouvrez le fichier .pkg.</p></div></li>
@@ -88,16 +84,30 @@ footer{width:min(780px,calc(100% - 44px));margin:0 auto;padding:28px 0 52px;bord
     <li><div><h3>Calibrer et tester</h3><p>Choisissez un cadrage fixe, lancez l’analyse, puis cliquez sur Calibrer la caméra. Restez debout, corps entier visible. Testez ensuite une position assise et une position allongée volontairement sur un tapis, sans simuler une chute réelle. Recalibrez à chaque changement de cadrage ou de position de caméra.</p></div></li>
     <li><div><h3>Laisser fonctionner</h3><p>Gardez le Mac branché, capot ouvert et ventilé. Désactivez la mise en veille sur secteur. Le bilan quotidien et l’alerte de perte de flux sont disponibles dans l’application ; ils ne garantissent pas la détection. Testez aussi la nuit, les coupures et la reconnexion avant tout usage régulier.</p><p class="small">Facultatif : pour administrer le Mac à distance, utilisez <a href="https://tailscale.com/download">Tailscale</a> avec le partage d’écran macOS, sans ouvrir de ports Internet.</p></div></li>
   </ol>
-</section>
-<section id="about">
-  <h2>À propos</h2>
+  </div>
+</details>
+<details id="about" name="fall-project">
+  <summary>À PROPOS</summary>
+  <div class="panel">
   <p>Fall Project analyse les postures à partir d’un flux vidéo, avec OpenCV et MediaPipe. Lorsqu’une posture compatible avec une chute est détectée, le programme tente d’envoyer une notification. Le traitement vidéo s’effectue sur l’ordinateur, sans enregistrement vidéo permanent par le logiciel.</p>
   <p>Le code source est mis à disposition gratuitement sous licence MIT. Les contributions et retours d’expérience sont les bienvenus.</p>
   <p class="note"><strong>Prototype expérimental.</strong> Une chute peut ne pas être détectée (hors champ, corps masqué, mauvais éclairage ou panne). Le logiciel ne contacte pas les secours et ne remplace ni un dispositif de téléassistance éprouvé ni l’assistance humaine. Utilisez-le uniquement avec l’accord des personnes filmées, et évitez les espaces intimes. Les photos d’alerte, si activées, sont envoyées via les serveurs Telegram.</p>
-</section>
+  </div>
+</details>
+</div>
+<footer><p>v0.6.6 / macOS Intel / open source</p><p class="brand">FALL PROJECT · 2026</p></footer>
 </main>
-<footer><span>FALL PROJECT · 2026</span><a href="#top">Retour ↑</a></footer>
 <script>
+const panels=document.querySelectorAll("details[name='fall-project']");
+panels.forEach(panel=>panel.addEventListener('toggle',()=>{
+ if(panel.open) panels.forEach(other=>{if(other!==panel) other.open=false;});
+}));
+function revealHash(){
+ const target=document.getElementById(location.hash.slice(1));
+ if(target && target.tagName==='DETAILS') target.open=true;
+}
+window.addEventListener('hashchange',revealHash);
+revealHash();
 /* A GitHub Pages project site automatically links to its actual repository. */
 const h=location.hostname.split('.');
 if(h.length===3 && h[1]==='github' && h[2]==='io'){
