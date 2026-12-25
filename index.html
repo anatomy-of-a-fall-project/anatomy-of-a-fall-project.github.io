@@ -28,7 +28,11 @@ summary{position:relative;list-style:none;text-align:center;cursor:pointer;paddi
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";position:absolute;right:8px;top:14px;color:var(--muted);font-family:Arial,Helvetica,sans-serif}
 details[open]>summary::after{content:"−"}
-summary:hover,details[open]>summary{color:#fff}
+#download,#fr-download{--accent:#39ff14}
+#install,#fr-install{--accent:#ffff00}
+#about,#fr-about{--accent:#ff3131}
+details>summary,details>summary::after{color:var(--accent)}
+summary:hover,details[open]>summary{color:var(--accent)}
 .panel{padding:8px 10px 22px}
 h3{margin:0 0 8px;text-transform:uppercase}
 p{margin:0 0 12px}
