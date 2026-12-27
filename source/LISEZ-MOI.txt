@@ -2,7 +2,7 @@ FALL PROJECT 0.6.6 — PROTOTYPE EXPÉRIMENTAL (Mac Intel)
 Ne constitue pas un dispositif de téléassistance ou de secours.
 
 MISE À JOUR
-1. Fermez la version précédente de Fall Project (anciennement Anatomy of a Fall Project ou VIGIE). Décompressez l’archive de la version 0.6.6.
+1. Fermez la version précédente de Fall Project. Décompressez l’archive de la version 0.6.6.
 2. Ouvrez Terminal, tapez bash suivi d'un espace, glissez Lancer_Fall_Project.command
    du nouveau dossier dans Terminal et appuyez sur Entrée.
    Le même environnement Python 3.12 et le même bot Telegram sont réutilisés.
@@ -43,11 +43,11 @@ NOUVEAUTÉS V0.6.4
 - Aucun changement au moteur de détection.
 
 NOUVEAUTÉS V0.6.3
-- Nouveau nom Fall Project et clin d’œil typographique « Anatomy of a » dans l’en-tête.
+- Nouvelle identité visuelle.
 - Aucun changement au moteur de détection ou aux réglages mémorisés.
 
 NOUVEAUTÉS V0.6.2
-- Retour à l’interface claire pastel de VIGIE.
+- Retour à l’interface claire pastel.
 
 NOUVEAUTÉS V0.6.1
 - État ACTIVÉ / DÉSACTIVÉ explicite dans les réglages.
@@ -55,7 +55,7 @@ NOUVEAUTÉS V0.6.1
 
 NOUVEAUTÉS V0.6
 - Nouvelle identité et interface sombre. Moteur de détection inchangé.
-- Les réglages, calibrages et l’environnement VIGIE sont conservés sur le même Mac.
+- Les réglages, calibrages et l’environnement Python sont conservés sur le même Mac.
 - Aucun accès distant intégré. Pour l’accès depuis Paris, utiliser un VPN privé
   entre les deux Mac et le partage d’écran macOS avec accès limité à votre compte.
   Ne pas exposer RTSP ni le partage d’écran sur Internet.
@@ -94,7 +94,7 @@ dans les préférences 0600. N'ouvrez pas de ports Internet.
 Les photos sont optionnelles et envoyées uniquement sur chute potentielle,
 en mémoire, sans sauvegarde locale. Les bots Telegram ne sont pas chiffrés
 de bout en bout ; les images peuvent rester sur Telegram. Activez seulement
-avec l'accord des personnes filmées et évitez les espaces intimes.
+avec l'accord des personnes filmées.
 L'autorisation photo est mémorisée et peut être retirée à tout moment.
 Reconfigurer Telegram désactive les alertes, les photos et leur sauvegarde jusqu'à réactivation.
 

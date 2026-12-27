@@ -18,7 +18,7 @@ An experimental, local fall-detection prototype for macOS using OpenCV and Media
 - `index.html`: static project website.
 - `source/`: editable application code and launcher.
 - `downloads/`: distributable ZIP, including the source and license.
-- `LICENSE`: MIT license for this project's code; third-party dependencies retain their own licenses.
+- `LICENSE`: MIT-0 license for this project's code; third-party dependencies retain their own licenses.
 
 ## Publish to GitHub Pages
 
@@ -29,6 +29,6 @@ An experimental, local fall-detection prototype for macOS using OpenCV and Media
 
 The site derives its GitHub source link from the published Pages address. No backend, analytics or account is required to view it.
 
-The locally bundled original Fall Teletext font is included under the same MIT license, with its generator in source/fonts/. No third-party font service is used.
+The locally bundled original Fall Teletext font is included under the same MIT-0 license, with its generator in source/fonts/. No third-party font service is used.
 
-The homepage embeds the supplied Charlie Chaplin GIF through GIPHY with attribution. Internet access to GIPHY is required for the animation; the rest of the site remains independently usable.
+The homepage uses the supplied local Charlie Chaplin GIF (chaplin_fall.gif).

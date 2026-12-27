@@ -1,5 +1,5 @@
 """Generate an original 5×7 pixel display typeface for Fall Project.
-Requires fonttools only when regenerating the font. MIT license.
+Requires fonttools only when regenerating the font. MIT-0 license.
 """
 from pathlib import Path
 import unicodedata
@@ -101,7 +101,7 @@ fb.setupGlyphOrder(order);fb.setupCharacterMap(cmap)
 fb.setupGlyf(glyphs)
 fb.setupHorizontalMetrics({n:(600,glyphs[n].xMin if hasattr(glyphs[n],'xMin') else 0) for n in order})
 fb.setupHorizontalHeader(ascent=920,descent=-220)
-fb.setupNameTable({'familyName':'Fall Teletext','styleName':'Regular','uniqueFontIdentifier':'FallTeletext-Regular-1.0','fullName':'Fall Teletext Regular','psName':'FallTeletext-Regular','version':'Version 1.0','copyright':'Copyright 2026 Fall Project contributors','licenseDescription':'MIT License'})
+fb.setupNameTable({'familyName':'Fall Teletext','styleName':'Regular','uniqueFontIdentifier':'FallTeletext-Regular-1.0','fullName':'Fall Teletext Regular','psName':'FallTeletext-Regular','version':'Version 1.0','copyright':'Copyright 2026 Fall Project contributors','licenseDescription':'MIT-0 License'})
 fb.setupOS2(sTypoAscender=920,sTypoDescender=-220,usWinAscent=920,usWinDescent=220,sTypoLineGap=0,sxHeight=500,sCapHeight=700,fsSelection=0x40)
 fb.setupPost(isFixedPitch=1);fb.setupMaxp()
 dest=Path(__file__).with_name('FallTeletext.ttf');fb.save(dest)

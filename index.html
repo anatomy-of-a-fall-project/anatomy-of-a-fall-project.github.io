@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Fall Project: an open-source experimental fall detection tool using local video analysis for macOS.">
+<meta name="description" content="Fall Project: an open-source fall detection tool using local video analysis for macOS.">
 <meta name="color-scheme" content="dark">
 <title>FALL PROJECT</title>
 <style>
@@ -49,7 +49,10 @@ p{margin:0 0 12px}
 .steps li p:last-child,.panel>p:last-child{margin-bottom:0}
 code{font-family:Menlo,Consolas,monospace;font-size:11px;overflow-wrap:anywhere}
 .note{border-left:1px solid var(--muted);padding-left:12px;color:var(--muted);margin:18px 0 0}
-footer{text-align:center;color:var(--muted);margin:24px 0 0;font-size:11px}
+footer{text-align:center;color:#777;margin:24px 0 0;font-size:11px;transition:color .22s ease}
+footer:hover,footer:focus-within{color:#fff}
+footer a{color:inherit}
+@media(prefers-reduced-motion:reduce){footer{transition:none}}
 footer p{margin:0 0 6px}
 @media(max-width:520px){main{padding-top:42px}.logo-gif{width:min(275px,100%);margin-bottom:20px}.panel{padding-inline:4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.logo-gif img{display:none}}
@@ -62,8 +65,8 @@ footer p{margin:0 0 6px}
       <img src="chaplin_fall.gif" alt="Charlie Chaplin" width="500" height="368" decoding="async">
     </div>
     <h1>FALL PROJECT</h1>
-    <p class="lead" data-lang="en">Free, open-source experimental software for detecting falls from a video feed. Local analysis and Telegram notifications.</p>
-    <p class="lead" data-lang="fr" lang="fr" hidden>Un logiciel libre et expérimental de détection de chutes, à partir d’un flux vidéo. Analyse locale et notifications Telegram.</p>
+    <p class="lead" data-lang="en">Open-source fall detection software using a video feed. Local analysis and Telegram notifications.</p>
+    <p class="lead" data-lang="fr" lang="fr" hidden>Logiciel open-source de détection de chutes, à partir d’un flux vidéo. Analyse locale et notifications Telegram.</p>
 </header>
 <div class="accordions" data-lang="en">
 <details id="download" name="fall-project-en">
@@ -73,7 +76,7 @@ footer p{margin:0 0 6px}
       <div><strong>Fall Project — v0.6.6</strong><br><span class="small">ZIP archive · software and source code</span></div><em>↓ ZIP</em>
     </a>
     <p class="small">An early experimental version for Intel Macs. The previous version was tested on a 2018 MacBook Pro; this update and other configurations have yet to be verified.</p>
-    <p><a class="repo-link" href="downloads/Fall-Project-v0.6.6-Mac.zip">Source code</a> · <a href="LICENSE">MIT License</a> · <a href="source/LISEZ-MOI.txt">Full documentation (French)</a></p>
+    <p><a class="repo-link" href="downloads/Fall-Project-v0.6.6-Mac.zip">Source code</a> · <a href="LICENSE">License</a> · <a href="source/LISEZ-MOI.txt">Full documentation (French)</a></p>
   </div>
 </details>
 <details id="install" name="fall-project-en">
@@ -94,8 +97,8 @@ footer p{margin:0 0 6px}
   <summary>ABOUT</summary>
   <div class="panel">
     <p>Fall Project analyses body posture from a video feed using OpenCV and MediaPipe. When a posture consistent with a fall is detected, the software attempts to send a notification. The live video stream is processed locally in real time, without being recorded by the software. A still image may be sent in the event of an alert, if this option is enabled. The camera may record footage independently, depending on its own settings.</p>
-    <p>The source code is freely available under the MIT License. Contributions and feedback are welcome.</p>
-    <p class="note"><strong>Experimental prototype.</strong> A fall may go undetected (outside the camera's field of view, an obscured body, poor lighting or a technical failure). The software does not contact emergency services and is not a substitute for proven personal emergency response systems or human assistance. Use it only with the consent of the people being filmed, and avoid private spaces. Alert photos, if enabled, are sent via Telegram's servers.</p>
+    <p>The source code is freely available under the MIT-0 license. Contributions and feedback are welcome.</p>
+    <p class="note"><strong>Experimental software, provided without warranty.</strong> A fall may go undetected (outside the camera's field of view, an obscured body, poor lighting or a technical failure). The software does not contact emergency services and is not a substitute for proven personal emergency response systems or human assistance. Use it only with the consent of the people being filmed. Alert photos, if enabled, are sent via Telegram's servers.</p>
   </div>
 </details>
 </div>
@@ -107,7 +110,7 @@ footer p{margin:0 0 6px}
     <div><strong>Fall Project — v0.6.6</strong><br><span class="small">Archive ZIP · logiciel et code source</span></div><em>↓ ZIP</em>
   </a>
   <p class="small">Première version expérimentale pour Mac Intel. La version précédente a été testée sur un MacBook Pro 2018 ; cette mise à jour et les autres configurations restent à vérifier.</p>
-  <p><a class="repo-link" href="downloads/Fall-Project-v0.6.6-Mac.zip">Code source</a> · <a href="LICENSE">Licence MIT</a> · <a href="source/LISEZ-MOI.txt">Documentation complète</a></p>
+  <p><a class="repo-link" href="downloads/Fall-Project-v0.6.6-Mac.zip">Code source</a> · <a href="LICENSE">Licence</a> · <a href="source/LISEZ-MOI.txt">Documentation complète</a></p>
   </div>
 </details>
 <details id="fr-install" name="fall-project-fr">
@@ -128,8 +131,8 @@ footer p{margin:0 0 6px}
   <summary>À PROPOS</summary>
   <div class="panel">
   <p>Fall Project analyse les postures à partir d’un flux vidéo, avec OpenCV et MediaPipe. Lorsqu’une posture compatible avec une chute est détectée, le programme tente d’envoyer une notification. Le flux vidéo est analysé en temps réel et localement, sans être enregistré par le logiciel. Une image fixe peut être envoyée en cas d’alerte, si cette option est activée. La caméra peut enregistrer des images indépendamment du logiciel, selon sa propre configuration.</p>
-  <p>Le code source est mis à disposition gratuitement sous licence MIT. Les contributions et retours d’expérience sont les bienvenus.</p>
-  <p class="note"><strong>Prototype expérimental.</strong> Une chute peut ne pas être détectée (hors champ, corps masqué, mauvais éclairage ou panne). Le logiciel ne contacte pas les secours et ne remplace ni un dispositif de téléassistance éprouvé ni l’assistance humaine. Utilisez-le uniquement avec l’accord des personnes filmées, et évitez les espaces intimes. Les photos d’alerte, si activées, sont envoyées via les serveurs Telegram.</p>
+  <p>Le code source est mis à disposition gratuitement sous licence MIT-0. Les contributions et retours d’expérience sont les bienvenus.</p>
+  <p class="note"><strong>Logiciel expérimental fourni sans garantie.</strong> Une chute peut ne pas être détectée (hors champ, corps masqué, mauvais éclairage ou panne). Le logiciel ne contacte pas les secours et ne remplace ni un dispositif de téléassistance éprouvé ni l’assistance humaine. Utilisez-le uniquement avec l’accord des personnes filmées. Les photos d’alerte, si activées, sont envoyées via les serveurs Telegram.</p>
   </div>
 </details>
 </div>
@@ -139,14 +142,50 @@ footer p{margin:0 0 6px}
 const lang=new URLSearchParams(location.search).get('lang')==='fr'?'fr':'en';
 document.documentElement.lang=lang;
 document.querySelectorAll('[data-lang]').forEach(el=>{el.hidden=el.dataset.lang!==lang;});
-const panels=document.querySelectorAll('details[name="fall-project-'+lang+'"]');
-panels.forEach(panel=>panel.addEventListener('toggle',()=>{
- if(panel.open) panels.forEach(other=>{if(other!==panel) other.open=false;});
-}));
+const panels=[...document.querySelectorAll('details[name="fall-project-'+lang+'"]')];
+const animations=new WeakMap();
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+function setPanel(panel, opening, instant=false){
+ const pending=animations.get(panel);
+ if(pending ? pending.opening===opening : panel.open===opening) return;
+ const start=panel.getBoundingClientRect().height;
+ if(pending){pending.animation.cancel();animations.delete(panel);}
+ if(opening) panel.open=true;
+ const end=opening ? panel.getBoundingClientRect().height : panel.querySelector('summary').getBoundingClientRect().height;
+ if(instant || reduceMotion.matches || typeof panel.animate!=='function' || Math.abs(end-start)<1){
+  panel.open=opening;
+  panel.style.overflow='';
+  return;
+ }
+ panel.style.overflow='hidden';
+ const animation=panel.animate([{height:start+'px'},{height:end+'px'}],{
+  duration:320,easing:'cubic-bezier(.25,.7,.25,1)'
+ });
+ animations.set(panel,{animation,opening});
+ animation.onfinish=()=>{
+  if(animations.get(panel)?.animation!==animation)return;
+  panel.open=opening;
+  panel.style.overflow='';
+  animations.delete(panel);
+ };
+}
+function openPanel(panel, instant=false){
+ panels.forEach(other=>{if(other!==panel)setPanel(other,false,instant);});
+ setPanel(panel,true,instant);
+}
+panels.forEach(panel=>{
+ // With JS, close peers via animation rather than the native instantaneous group.
+ panel.removeAttribute('name');
+ panel.querySelector('summary').addEventListener('click',event=>{
+  event.preventDefault();
+  const opening=!(animations.get(panel)?.opening??panel.open);
+  if(opening)openPanel(panel);else setPanel(panel,false);
+ });
+});
 function revealHash(){
  const hash=location.hash.slice(1);
  const target=document.getElementById((lang==='fr'&&!hash.startsWith('fr-')?'fr-':'')+hash);
- if(target && target.tagName==='DETAILS') target.open=true;
+ if(target && panels.includes(target)) openPanel(target,true);
 }
 window.addEventListener('hashchange',revealHash);
 revealHash();
