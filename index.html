@@ -31,9 +31,13 @@ details[open]>summary::after{content:"−"}
 #download,#fr-download{--accent:#39ff14}
 #install,#fr-install{--accent:#ffff00}
 #about,#fr-about{--accent:#ff3131}
+#contribute,#fr-contribute{--accent:#00e5ff}
 details>summary,details>summary::after{color:var(--accent)}
 summary:hover,details[open]>summary{color:var(--accent)}
 .panel{padding:8px 10px 22px}
+.community-links{list-style:none;padding:0;margin:0 0 12px}
+.community-links li{margin:0 0 6px}
+.community-links a{display:inline-block;padding:3px 0}
 h3{margin:0 0 8px;text-transform:uppercase}
 p{margin:0 0 12px}
 .small{color:var(--muted)}
@@ -101,6 +105,17 @@ footer p{margin:0 0 6px}
     <p class="note"><strong>Experimental software, provided without warranty.</strong> A fall may go undetected (outside the camera's field of view, an obscured body, poor lighting or a technical failure). The software does not contact emergency services and is not a substitute for proven personal emergency response systems or human assistance. Use it only with the consent of the people being filmed. Alert photos, if enabled, are sent via Telegram's servers.</p>
   </div>
 </details>
+<details id="contribute" name="fall-project-en">
+  <summary>CONTRIBUTE</summary>
+  <div class="panel">
+    <ul class="community-links">
+      <li><a href="https://github.com/anatomy-of-a-fall-project/anatomy-of-a-fall-project.github.io/discussions" data-repo-path="/discussions">Share feedback</a></li>
+      <li><a href="https://github.com/anatomy-of-a-fall-project/anatomy-of-a-fall-project.github.io/issues" data-repo-path="/issues">Report a bug</a></li>
+      <li><a href="https://github.com/anatomy-of-a-fall-project/anatomy-of-a-fall-project.github.io/pulls" data-repo-path="/pulls">Contribute to the code</a></li>
+    </ul>
+    <p class="small">These GitHub spaces are public. Do not share private images, personal information or credentials.</p>
+  </div>
+</details>
 </div>
 <div class="accordions" data-lang="fr" lang="fr" hidden>
 <details id="fr-download" name="fall-project-fr">
@@ -133,6 +148,17 @@ footer p{margin:0 0 6px}
   <p>Fall Project analyse les postures à partir d’un flux vidéo, avec OpenCV et MediaPipe. Lorsqu’une posture compatible avec une chute est détectée, le programme tente d’envoyer une notification. Le flux vidéo est analysé en temps réel et localement, sans être enregistré par le logiciel. Une image fixe peut être envoyée en cas d’alerte, si cette option est activée. La caméra peut enregistrer des images indépendamment du logiciel, selon sa propre configuration.</p>
   <p>Le code source est mis à disposition gratuitement sous licence MIT-0. Les contributions et retours d’expérience sont les bienvenus.</p>
   <p class="note"><strong>Logiciel expérimental fourni sans garantie.</strong> Une chute peut ne pas être détectée (hors champ, corps masqué, mauvais éclairage ou panne). Le logiciel ne contacte pas les secours et ne remplace ni un dispositif de téléassistance éprouvé ni l’assistance humaine. Utilisez-le uniquement avec l’accord des personnes filmées. Les photos d’alerte, si activées, sont envoyées via les serveurs Telegram.</p>
+  </div>
+</details>
+<details id="fr-contribute" name="fall-project-fr">
+  <summary>CONTRIBUER</summary>
+  <div class="panel">
+    <ul class="community-links">
+      <li><a href="https://github.com/anatomy-of-a-fall-project/anatomy-of-a-fall-project.github.io/discussions" data-repo-path="/discussions">Partager un retour d’expérience</a></li>
+      <li><a href="https://github.com/anatomy-of-a-fall-project/anatomy-of-a-fall-project.github.io/issues" data-repo-path="/issues">Signaler un bug</a></li>
+      <li><a href="https://github.com/anatomy-of-a-fall-project/anatomy-of-a-fall-project.github.io/pulls" data-repo-path="/pulls">Contribuer au code</a></li>
+    </ul>
+    <p class="small">Ces espaces GitHub sont publics. Ne partagez pas d’images privées, de données personnelles ni d’identifiants.</p>
   </div>
 </details>
 </div>
@@ -193,7 +219,9 @@ revealHash();
 const h=location.hostname.split('.');
 if(h.length===3 && h[1]==='github' && h[2]==='io'){
  const repo=location.pathname.split('/').filter(Boolean)[0] || h[0]+'.github.io';
- document.querySelectorAll('.repo-link').forEach(link=>{link.href='https://github.com/'+encodeURIComponent(h[0])+'/'+encodeURIComponent(repo);});
+ const repository='https://github.com/'+encodeURIComponent(h[0])+'/'+encodeURIComponent(repo);
+ document.querySelectorAll('.repo-link').forEach(link=>{link.href=repository;});
+ document.querySelectorAll('[data-repo-path]').forEach(link=>{link.href=repository+link.dataset.repoPath;});
 }
 </script>
 </body>
