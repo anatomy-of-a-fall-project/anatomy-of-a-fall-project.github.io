@@ -53,10 +53,10 @@ p{margin:0 0 12px}
 .steps li p:last-child,.panel>p:last-child{margin-bottom:0}
 code{font-family:Menlo,Consolas,monospace;font-size:11px;overflow-wrap:anywhere}
 .note{border-left:1px solid var(--muted);padding-left:12px;color:var(--muted);margin:18px 0 0}
-footer{text-align:center;color:#777;margin:24px 0 0;font-size:11px;transition:color .22s ease}
-footer:hover,footer:focus-within{color:#fff}
-footer a{color:inherit}
-@media(prefers-reduced-motion:reduce){footer{transition:none}}
+footer{text-align:center;color:#777;margin:24px 0 0;font-size:11px}
+footer a{color:inherit;transition:color .22s ease}
+footer a:hover,footer a:focus-visible{color:#fff}
+@media(prefers-reduced-motion:reduce){footer a{transition:none}}
 footer p{margin:0 0 6px}
 @media(max-width:520px){main{padding-top:42px}.logo-gif{width:min(275px,100%);margin-bottom:20px}.panel{padding-inline:4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.logo-gif img{display:none}}
